@@ -62,7 +62,7 @@ check: test lint
 
 ## vuln: scan for known vulnerabilities (govulncheck, reachability-aware)
 vuln:
-	go run golang.org/x/vuln/cmd/govulncheck@v1.3.0 ./...
+	go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
 
 ## hooks: install the git pre-push hook (sets core.hooksPath to .githooks)
 hooks:

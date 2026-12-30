@@ -5,7 +5,7 @@
 # platform; BUILDPLATFORM / TARGETPLATFORM let us cross-compile from a
 # single x86 builder, which is a lot faster than emulating each arch.
 
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
 
 WORKDIR /build
 COPY go.mod go.sum ./
@@ -27,7 +27,7 @@ RUN set -eu; \
         go build -ldflags="-s -w -X main.version=${VERSION}" \
         -o /zendure-exporter ./cmd/zendure-exporter
 
-FROM alpine:3.23
+FROM alpine:3.25
 
 RUN adduser -D -u 1000 exporter
 COPY --from=builder /zendure-exporter /usr/local/bin/zendure-exporter
