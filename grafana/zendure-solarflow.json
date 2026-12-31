@@ -413,15 +413,15 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "red",
                 "value": null
               },
               {
                 "color": "orange",
-                "value": -60
+                "value": -80
               },
               {
-                "color": "red",
+                "color": "green",
                 "value": -70
               }
             ]
@@ -1921,17 +1921,11 @@
                 "value": [
                   {
                     "options": {
-                      "0": {
-                        "text": "No Feed-in"
-                      },
                       "1": {
-                        "text": "Grid-Tie"
+                        "text": "Charge"
                       },
                       "2": {
-                        "text": "Off-Grid"
-                      },
-                      "3": {
-                        "text": "Hybrid"
+                        "text": "Discharge"
                       }
                     },
                     "type": "value"
@@ -1976,10 +1970,13 @@
                   {
                     "options": {
                       "0": {
-                        "text": "Off"
+                        "text": "Standard"
                       },
                       "1": {
-                        "text": "On"
+                        "text": "Economic"
+                      },
+                      "2": {
+                        "text": "Closure"
                       }
                     },
                     "type": "value"
@@ -2000,13 +1997,34 @@
                   {
                     "options": {
                       "0": {
-                        "text": "EU"
+                        "text": "Germany"
                       },
                       "1": {
-                        "text": "US"
+                        "text": "France"
                       },
                       "2": {
-                        "text": "UK"
+                        "text": "Austria"
+                      },
+                      "3": {
+                        "text": "Switzerland"
+                      },
+                      "4": {
+                        "text": "Netherlands"
+                      },
+                      "5": {
+                        "text": "Spain"
+                      },
+                      "6": {
+                        "text": "Belgium"
+                      },
+                      "7": {
+                        "text": "Greece"
+                      },
+                      "8": {
+                        "text": "Denmark"
+                      },
+                      "9": {
+                        "text": "Italy"
                       }
                     },
                     "type": "value"

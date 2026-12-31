@@ -1,7 +1,7 @@
 {
   "timestamp": 1773342560,
   "messageId": 64,
-  "sn": "EEA1NEN9N381331",
+  "sn": "DEVICE001",
   "version": 2,
   "product": "solarFlow800Pro",
   "properties": {
@@ -20,7 +20,7 @@
   },
   "packData": [
     {
-      "sn": "CO4EENJJN380725",
+      "sn": "PACK001",
       "socLevel": 64,
       "state": 2,
       "power": 194,
