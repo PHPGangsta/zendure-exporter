@@ -26,23 +26,26 @@ jobs:
           go-version: "1.27"
 
       - name: Build binaries
+        env:
+          VERSION: ${{ github.ref_name }}
+          # Static binaries: without this the native linux/amd64 build links
+          # against the runner's glibc and doesn't start on Alpine or on
+          # older distributions.
+          CGO_ENABLED: "0"
         run: |
-          VERSION="${{ github.ref_name }}"
-          LDFLAGS="-s -w -X main.version=${VERSION}"
           mkdir -p dist
-
-          GOOS=linux   GOARCH=amd64 go build -ldflags="${LDFLAGS}" -o dist/zendure-exporter-linux-amd64   ./cmd/zendure-exporter
-          GOOS=linux   GOARCH=arm64 go build -ldflags="${LDFLAGS}" -o dist/zendure-exporter-linux-arm64   ./cmd/zendure-exporter
-          GOOS=linux   GOARCH=arm   go build -ldflags="${LDFLAGS}" -o dist/zendure-exporter-linux-armv7   ./cmd/zendure-exporter
-          GOOS=darwin  GOARCH=amd64 go build -ldflags="${LDFLAGS}" -o dist/zendure-exporter-darwin-amd64  ./cmd/zendure-exporter
-          GOOS=darwin  GOARCH=arm64 go build -ldflags="${LDFLAGS}" -o dist/zendure-exporter-darwin-arm64  ./cmd/zendure-exporter
-          GOOS=windows GOARCH=amd64 go build -ldflags="${LDFLAGS}" -o dist/zendure-exporter-windows-amd64.exe ./cmd/zendure-exporter
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
-        with:
-          generate_release_notes: true
-          files: dist/*
+          build() { # GOOS GOARCH file
+            GOOS="$1" GOARCH="$2" go build -trimpath \
+              -ldflags="-s -w -X main.version=${VERSION}" \
+              -o "dist/$3" ./cmd/zendure-exporter
+          }
+          build linux   amd64 zendure-exporter-linux-amd64
+          build linux   arm64 zendure-exporter-linux-arm64
+          GOARM=7 build linux arm zendure-exporter-linux-armv7
+          build darwin  amd64 zendure-exporter-darwin-amd64
+          build darwin  arm64 zendure-exporter-darwin-arm64
+          build windows amd64 zendure-exporter-windows-amd64.exe
+          (cd dist && sha256sum zendure-exporter-* > SHA256SUMS)
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -77,3 +80,10 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: VERSION=${{ github.ref_name }}
+
+      # Last, so that a release never points to an image that failed to build.
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: dist/*

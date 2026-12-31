@@ -292,13 +292,14 @@ When a firmware update introduces new API fields or you want to expose additiona
 
 - This project uses Git tags for versioning (e.g., `v1.0.0`).
 - The version string is injected into the binary at build time using `-ldflags`.
+- Release binaries are statically linked, so the Linux ones also run on Alpine and older distributions. Check a download against the release's `SHA256SUMS` file with `sha256sum -c --ignore-missing SHA256SUMS`.
 - When making changes, update the relevant documentation (`README.md`, `metric-spec.md`).
 
 ## Development
 
 ### Prerequisites
 
-- Go 1.23+ installed
+- Go 1.26+ installed
 
 ### Build
 

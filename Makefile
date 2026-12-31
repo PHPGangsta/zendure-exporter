@@ -29,7 +29,7 @@ VERSION    ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo d
 CONFIG     ?= config.yml
 
 LDFLAGS    := -s -w -X main.version=$(VERSION)
-BUILD_CMD  := CGO_ENABLED=0 go build $(GOFLAGS) -ldflags="$(LDFLAGS)"
+BUILD_CMD  := CGO_ENABLED=0 go build -trimpath $(GOFLAGS) -ldflags="$(LDFLAGS)"
 
 .PHONY: build test lint run clean check vuln hooks help
 

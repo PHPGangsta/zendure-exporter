@@ -24,7 +24,7 @@ RUN set -eu; \
         export GOARM="${TARGETVARIANT#v}"; \
     fi; \
     CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" \
-        go build -ldflags="-s -w -X main.version=${VERSION}" \
+        go build -trimpath -ldflags="-s -w -X main.version=${VERSION}" \
         -o /zendure-exporter ./cmd/zendure-exporter
 
 FROM alpine:3.25
